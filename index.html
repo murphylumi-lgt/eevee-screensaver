@@ -1,0 +1,59 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eevee · Padang Rumput</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#8adccc;color:#193f41;font:16px system-ui}#land{position:fixed;width:100%;height:100%;inset:0}header,footer{position:fixed;text-align:center;width:100%;left:0}header{top:5%;color:#174764}time{font-size:clamp(42px,10vh,108px);letter-spacing:-.055em;line-height:1.1;font-weight:650;font-variant-numeric:tabular-nums}#date{font-weight:550;font-size:clamp(13px,2.3vh,22px)}#cat{position:fixed;left:0;width:min(49vw,45vh,465px);bottom:19%;pointer-events:none}footer{bottom:3%;display:grid;justify-items:center;gap:7px}button{font:600 14px system-ui;background:#154d42;color:white;padding:12px 19px;border:0;border-radius:24px;cursor:pointer;box-shadow:0 4px 0 #103e3145}button+button{background:#fffbe4;color:#18493a;margin-left:8px}#status{font-size:13px;font-weight:600;color:#183e2d;background:#fffff0cf;padding:5px 14px;border-radius:18px;margin:0 8px}#status.ok{background:#174537;color:#d4ffaf}#status.warn{background:#fff0ca;color:#924424}#earsL,#earsR,#tail,#head,#eyes{transform-box:fill-box;transform-origin:bottom center}#earsL{transform-origin:right bottom;animation:ear 5s infinite}#earsR{transform-origin:left bottom;animation:ear 5s 1.2s infinite reverse}#tail{transform-origin:90% 83%;animation:wag 1.25s ease-in-out infinite alternate}#eyes{transform-origin:center;animation:blink 4.2s infinite}#head{animation:nod 3s ease-in-out infinite alternate}.cloud{animation:drift 35s ease-in-out infinite alternate}.petal{animation:float 11s ease-in-out infinite} @keyframes ear{0%,75%,88%,100%{transform:rotate(0)}81%{transform:rotate(9deg)}}@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(15deg)}}@keyframes blink{0%,90%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.04)}}@keyframes nod{to{transform:rotate(3deg)}}@keyframes drift{to{transform:translateX(160px)}}@keyframes float{from{transform:translate(-200px,-80px)}to{transform:translate(350px,400px);opacity:0}}@media(max-height:480px){#cat{bottom:26%}button{padding:6px 12px}header{top:2%}footer{bottom:1%}}
+</style>
+<svg id="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#57bef4"/><stop offset=".53" stop-color="#e0fbec"/></linearGradient>
+<linearGradient id="grass" x2="0" y2="1"><stop stop-color="#aedf49"/><stop offset=".6" stop-color="#85d754"/><stop offset="1" stop-color="#39ac66"/></linearGradient>
+<g id="cloud" fill="#fff" opacity=".84"><ellipse rx="148" ry="29"/><circle cx="-48" cy="-29" r="48"/><circle cx="19" cy="-48" r="67"/><circle cx="86" cy="-20" r="36"/></g>
+<g id="tree"><path d="M-17 0L-8-120H9L20 0" fill="#836244"/><g fill="#20895c"><circle cy="-134" r="65"/><circle cx="-42" cy="-101" r="54"/><circle cx="44" cy="-104" r="51"/></g><g fill="#4eb953"><circle cy="-155" r="59"/><circle cx="-44" cy="-125" r="48"/><circle cx="44" cy="-125" r="47"/></g><path d="M-49-167Q-16-244 47-186Q9-198-5-176Z" fill="#96d948"/></g>
+<g id="flower"><path stroke="#278a52" stroke-width="3" d="M0 0V19l-7-6"/><g fill="currentColor"><circle cy="-5" r="5"/><circle cx="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/></g><circle r="4" fill="#ffbc32"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V900H0Z"/><circle cx="1150" cy="130" r="92" fill="#fff8b0" opacity=".32"/><circle cx="1150" cy="130" r="63" fill="#fffbd2"/>
+<g class="cloud"><use href="#cloud" x="166" y="174"/><use href="#cloud" x="1320" y="246"/><use href="#cloud" transform="translate(822 279) scale(.53)"/></g>
+<path fill="#72bace" d="M0 421L200 216L360 394L488 272L660 435L920 222L1100 373L1250 292L1440 403V580H0Z"/><path fill="#effffd" d="M852 278L920 222L981 273L943 262L920 278L896 260Z M147 270L200 216L249 270L208 252L184 265L177 251Z"/>
+<path fill="#4ab78c" d="M0 340Q231 435 406 381T875 376T1440 324V660H0Z"/><path fill="#91d653" d="M0 414Q346 324 686 464Q1067 318 1440 414V645H0Z"/>
+<g id="wood"></g><path fill="url(#grass)" d="M0 485Q308 437 642 486T1440 435V900H0Z"/>
+<path fill="#f6dc91" d="M942 484Q618 537 828 566T1440 692V819Q1281 677 805 604T942 484" opacity=".82"/>
+<g id="meadow"></g><g id="breeze"></g></svg>
+<header><time id="clock"></time><div id="date"></div></header>
+<svg id="cat" viewBox="0 0 360 360" aria-label="Eevee berpita bunga merah muda melompat di padang rumput">
+<ellipse id="shadow" cx="180" cy="333" rx="94" ry="13" fill="#22643d" opacity=".32"/>
+<g id="jump" stroke="#542d24" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<g id="tail"><path fill="#da914b" d="M141 295Q21 320 29 204Q28 176 17 152Q142 164 141 295Z"/><path fill="#fff0bd" stroke="none" d="M20 154Q69 160 93 183L77 183L71 206L57 200L46 219L30 225Q34 183 20 154Z"/></g>
+<path fill="#b46c39" d="M134 237Q82 266 111 310Q126 326 149 308L223 309Q263 323 261 296Q256 251 219 239Z"/>
+<ellipse cx="182" cy="261" rx="67" ry="53" fill="#db914b"/>
+<g fill="#e4a253"><path id="paw1" d="M132 271L144 322Q147 340 171 329Q178 323 168 277"/><path id="paw2" d="M194 274L194 321Q194 338 219 330Q229 325 232 267"/></g>
+<path fill="#fff2c8" d="M112 180Q95 206 75 207L95 215Q83 241 98 255L102 242Q115 277 149 285L146 274L180 298L206 277L202 287Q244 272 254 242L260 254Q274 223 259 213L276 209Q252 196 246 173Z"/>
+<g id="head">
+<g id="earsL"><path fill="#dda055" d="M148 102Q108 37 13 29Q52 130 126 123Z"/><path fill="#542c1c" stroke="none" d="M127 102Q90 56 29 43Q57 101 111 111L101 99Z"/></g>
+<g id="earsR"><path fill="#dda055" d="M216 98Q260 28 344 12Q320 111 233 119Z"/><path fill="#542c1c" stroke="none" d="M239 95Q279 44 329 28Q298 94 257 104L262 91Z"/></g>
+<path fill="#e5a553" d="M105 114Q114 89 144 80L139 71L160 77L174 64L174 73L198 60L193 72L215 69L209 77Q260 90 262 154C273 251 87 248 99 155Z"/>
+<g id="eyes"><g id="eye"><ellipse cx="140" cy="153" rx="13" ry="23" fill="#251820"/><path fill="#8c432a" stroke="none" d="M129 158Q139 173 151 158Q149 175 139 174Q130 173 129 158"/><ellipse cx="143" cy="139" rx="5.5" ry="8" fill="white" stroke="none"/></g><use href="#eye" x="82"/></g>
+<path d="M178 175H184L181 177Z" fill="#392020"/><path fill="#722d36" d="M161 190Q182 195 201 189Q182 233 161 190Z"/><path fill="#fc8e97" stroke="none" d="M169 199Q182 194 193 199Q182 220 169 199"/>
+<g transform="translate(255 103)" stroke-width="2"><path fill="#ff4780" d="M-4 6L-13 65L4 60L15 72L29 61L40 68L24 9Z"/><path fill="white" d="M-10 48L4 45L17 56L26 47L37 51L40 68L29 61L15 72L4 60L-13 65Z"/><g id="petal"><path fill="#fffafa" d="M0 1Q-30-38 0-37Q31-37 0 1Z"/><ellipse cy="-20" rx="4" ry="8" fill="#ffc4dd" stroke="none"/></g><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="15" fill="#f43e94"/><path fill="#ff92bd" d="M-14-4L-5-14L7-13L13-5L2 2Z"/><path fill="#fff" stroke="none" d="M-8-9L-2-11L-6-5Z"/></g>
+</g></g></svg>
+<footer><div><button id="start">Jaga layar menyala</button><button id="full">Layar penuh</button></div><div id="status" role="status">Eevee bermain · Penjaga layar belum aktif</div></footer>
+<script>
+const $=id=>document.getElementById(id),rand=Math.random;
+for(let i=0;i<23;i++)$('wood').insertAdjacentHTML('beforeend','<use href="#tree" transform="translate('+i*67+' '+(457+rand()*35)+') scale('+(.25+rand()*.43)+')"/>');
+for(let i=0;i<440;i++){let x=rand()*1440,y=505+rand()*400,s=(y-450)/330+.3;$('meadow').insertAdjacentHTML('beforeend',i%4?'<path transform="translate('+x+' '+y+') scale('+s+')" fill="#318e45" opacity=".42" d="M0 0L-9-12L1-5L4-18L6-5L14-10L8 0Z"/>':'<use href="#flower" color="'+['#fff','#ff9bb3','#fff992'][i%3]+'" transform="translate('+x+' '+y+') scale('+s+')"/>')}
+for(let i=0;i<20;i++)$('breeze').insertAdjacentHTML('beforeend','<ellipse class="petal" cx="'+rand()*1440+'" cy="'+rand()*550+'" rx="6" ry="3" fill="#fff5c9" style="animation-delay:-'+rand()*11+'s"/>');
+let pos=0,dir=1,t0=0,phase=0;
+function walk(t){let dt=Math.min(60,t-t0);t0=t;let w=$('cat').clientWidth,limit=innerWidth-w;pos+=dir*dt*w*.00039;if(pos>=limit||pos<0){pos=Math.max(0,Math.min(limit,pos));dir*=-1}
+$('cat').style.transform='translateX('+pos+'px) scaleX('+dir+')';phase+=dt*.005;let lift=Math.sin(phase)**2;
+$('jump').setAttribute('transform','translate(0 '+(-lift*25)+') rotate('+Math.sin(phase)*3+' 180 310)');$('shadow').setAttribute('rx',94-22*lift);
+['paw1','paw2'].forEach((id,i)=>$(id).setAttribute('transform','translate(0 '+(-16*Math.max(0,Math.sin(phase)*(i?-1:1)))+')'));requestAnimationFrame(walk)}requestAnimationFrame(walk);
+function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('date').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}tick();setInterval(tick,1000);
+let wanted=false,lock=null,busy=false;
+function show(s,c=''){$('status').textContent=s;$('status').className=c;$('start').textContent=wanted?'Nonaktifkan penjaga':'Jaga layar menyala'}
+async function keep(){
+if(!wanted||busy||lock||document.hidden)return;busy=true;show('Meminta izin browser…');
+try{if(!navigator.wakeLock)throw Error();let l=await navigator.wakeLock.request('screen');if(!wanted||document.hidden){await l.release();return}lock=l;show('● Aktif · Biarkan tab ini terlihat agar layar tetap menyala','ok');l.addEventListener('release',()=>{if(lock!==l)return;lock=null;if(wanted){if(!document.hidden)wanted=false;show('Penjaga dijeda · Layar dapat mati kembali','warn')}})}
+catch{wanted=false;show('Belum aktif. Coba Chrome atau Edge, atau ubah batas waktu layar di pengaturan laptop.','warn')}finally{busy=false}}
+$('start').onclick=async()=>{wanted=!wanted;if(wanted)return keep();let l=lock;lock=null;show('Penjaga nonaktif · Pengaturan layar normal berlaku');if(l)await l.release()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wanted)keep()});
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').textContent='Gunakan F11'}};
+document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'Keluar layar penuh':'Layar penuh'};
+</script></html>
